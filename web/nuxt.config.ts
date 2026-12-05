@@ -1,5 +1,6 @@
 // Nuxt 3 static site (`nuxt generate`) → Cloudflare Workers static assets
 import { AREA_ROUTES } from './data/areas'
+import { INFO_ROUTES } from './data/pages'
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-09-01',
@@ -63,6 +64,8 @@ export default defineNuxtConfig({
       // สถิติผู้เข้าชม — ว่าง = ไม่ติด (ดู app.vue)
       cfBeacon: '', // Cloudflare Web Analytics token (NUXT_PUBLIC_CF_BEACON) — ไม่ใช้คุกกี้
       gaId: '', // Google Analytics 4 Measurement ID เช่น G-XXXXXXXXXX (NUXT_PUBLIC_GA_ID)
+      adsenseClient: '', // AdSense publisher เช่น ca-pub-… (NUXT_PUBLIC_ADSENSE_CLIENT) — ใส่แล้วมี meta ยืนยันเว็บ
+      adsenseSlot: '', // id ของหน่วยโฆษณาแบบแสดงผล (NUXT_PUBLIC_ADSENSE_SLOT) — ว่าง = ไม่แสดงช่องโฆษณา
     },
   },
   vite: {
@@ -71,5 +74,5 @@ export default defineNuxtConfig({
     worker: { format: 'es' }, // worker ของ MapLibre เป็น ES module (ดู utils/maplibre-worker.ts)
   },
   // ทุกหน้า prerender เป็น static HTML (หน้ารายเขต/จังหวัดจาก data/areas.ts)
-  nitro: { prerender: { routes: ['/', '/links', '/en', ...AREA_ROUTES], crawlLinks: true } },
+  nitro: { prerender: { routes: ['/', '/links', '/en', ...INFO_ROUTES, ...AREA_ROUTES], crawlLinks: true } },
 })

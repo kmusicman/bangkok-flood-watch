@@ -16,6 +16,12 @@ const consentOpen = useState('cookie-consent-open', () => false)
       ดูรายพื้นที่: <NuxtLink to="/bangkok/">กรุงเทพฯ รายเขต</NuxtLink> · <NuxtLink to="/province/">รายจังหวัดทั่วประเทศ</NuxtLink> · <NuxtLink to="/en/">English</NuxtLink>
     </p>
     <p>
+      คู่มือ: <NuxtLink to="/guide/how-to-read/">วิธีอ่านแผนที่</NuxtLink> · <NuxtLink to="/guide/flood-safety/">เตรียมรับมือน้ำท่วม</NuxtLink> · <NuxtLink to="/guide/driving/">ขับรถผ่านน้ำท่วม</NuxtLink>
+    </p>
+    <p>
+      <NuxtLink to="/about/">เกี่ยวกับเรา</NuxtLink> · <NuxtLink to="/contact/">ติดต่อเรา</NuxtLink> · <NuxtLink to="/privacy/">นโยบายความเป็นส่วนตัว</NuxtLink>
+    </p>
+    <p>
       แผนที่ © <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors
       · <button class="linklike" type="button" @click="consentOpen = true">ตั้งค่าคุกกี้</button>
     </p>

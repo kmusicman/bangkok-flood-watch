@@ -158,6 +158,7 @@ watch(mapReady, tryFit)
       </aside>
     </div>
 
+    <AdSlot />
   </div>
 </template>
 

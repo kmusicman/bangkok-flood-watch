@@ -69,7 +69,7 @@ const bmaFlooded = computed(() => props.bundle?.sources.bma_flood_road?.features
       <div class="card m">
         <span class="small muted">ร้องเรียนน้ำท่วม 24 ชม.</span>
         <b>{{ loaded ? fmtInt(traffyCount) : '–' }} <small>เรื่อง</small></b>
-        <span class="small muted ell">Traffy Fondue · เซนเซอร์ กทม. ท่วม {{ fmtInt(bmaFlooded) }} จุด</span>
+        <span class="small muted ell">Traffy Fondue · เซนเซอร์ กทม. ท่วม {{ bundle ? fmtInt(bmaFlooded) : '–' }} จุด</span>
       </div>
     </div>
 

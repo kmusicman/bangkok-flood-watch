@@ -16,7 +16,8 @@ const rows = computed(() =>
       return { id, meta: SOURCE_META[id], c, stale, snapshot: !!c?.snapshot }
     }),
 )
-const anyStale = computed(() => rows.value.some((r) => r.stale))
+// ยังไม่มี bundle (HTML ที่ prerender / กำลังโหลด) ≠ ข้อมูลเก่า — ไม่งั้นแถบเตือนติดอยู่ใน HTML ทุกหน้า
+const anyStale = computed(() => !!props.bundle && rows.value.some((r) => r.stale))
 const anySnapshot = computed(() => rows.value.some((r) => r.snapshot))
 </script>
 

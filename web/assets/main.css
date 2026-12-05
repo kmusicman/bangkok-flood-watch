@@ -137,3 +137,23 @@ input, select {
 .popup-photo-status { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 8px; pointer-events: none; }
 .popup-photo + .popup-photo-status { background: var(--chip); } /* บังจนกว่ารูปจะโหลดเสร็จ (onload จะลบออก) */
 @media (max-width: 600px) { .popup-photo-wrap { height: 120px; } }
+
+/* หน้าบทความ / นโยบาย — อ่านง่ายบนมือถือ (คู่มือ, เกี่ยวกับเรา, ความเป็นส่วนตัว, ติดต่อ) */
+.prose { max-width: 780px; margin: 0 auto; line-height: 1.75; font-size: 16px; }
+.prose > :first-child { margin-top: 0; }
+.prose h2 { font-size: 20px; line-height: 1.4; margin: 26px 0 8px; }
+.prose h3 { font-size: 17px; line-height: 1.4; margin: 18px 0 6px; }
+.prose p, .prose ul, .prose ol { margin: 0 0 12px; }
+.prose ul, .prose ol { padding-left: 22px; }
+.prose li { margin-bottom: 4px; }
+.prose .lead { font-size: 17px; color: var(--muted); }
+.prose .meta { font-size: 13px; color: var(--muted); margin-top: 20px; }
+.prose .table-wrap { overflow-x: auto; margin: 0 0 14px; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+.prose th, .prose td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; vertical-align: top; }
+.prose th { background: var(--chip); white-space: nowrap; }
+.prose .callout { padding: 10px 14px; border-radius: 12px; border-left: 5px solid var(--brand); background: var(--chip); margin: 0 0 14px; }
+.prose .callout-danger { border-left-color: var(--danger); }
+.prose .toc { padding: 10px 14px; border: 1px solid var(--border); border-radius: 12px; margin: 0 0 16px; }
+.prose .toc ol { margin: 4px 0 0; }
+.crumbs a { color: inherit; }
