@@ -35,8 +35,9 @@ const EMPTY_BUNDLE_TEXT = `${BUNDLE_HEAD}${new Date(0).toISOString()}","index":{
 /** สั่ง GitHub รัน workflow ingest.yml (workflow_dispatch) — schedule ของ GitHub เองไม่ตรงเวลา/ไม่เริ่มสำหรับ repo ใหม่ */
 async function dispatchGithub(env: Env): Promise<number | null> {
   if (!env.GITHUB_DISPATCH_TOKEN || !env.GITHUB_REPO) return null;
-  const r = await fetch(`https://api.github.com/repos/${env.GITHUB_REPO}/actions/workflows/ingest.yml/dispatches`, {
-    method: 'POST',
+  const wf = `https://api.github.com/repos/${env.GITHUB_REPO}/actions/workflows/ingest.yml`;
+  const gh = (path: string, method: string, body?: unknown) => fetch(`${wf}${path}`, {
+    method,
     headers: {
       authorization: `Bearer ${env.GITHUB_DISPATCH_TOKEN}`,
       accept: 'application/vnd.github+json',
@@ -44,10 +45,21 @@ async function dispatchGithub(env: Env): Promise<number | null> {
       'content-type': 'application/json',
       'user-agent': 'flood-watch-worker (+https://bangkokflood.com)',
     },
-    body: JSON.stringify({ ref: 'main' }),
+    body: body === undefined ? undefined : JSON.stringify(body),
   });
-  console.log(`github dispatch → ${r.status}${r.ok ? '' : ' ' + (await r.text()).slice(0, 200)}`);
-  return r.status; // 204 = รับคำสั่งแล้ว
+  let r = await gh('/dispatches', 'POST', { ref: 'main' });
+  if (r.ok) return r.status; // 204 = รับคำสั่งแล้ว
+  const err = (await r.text()).slice(0, 200);
+  console.log(`github dispatch → ${r.status} ${err}`);
+  // repo public ที่ไม่มี commit 60 วัน → GitHub ปิด workflow ที่มี schedule เอง (state: disabled_inactivity) แล้ว dispatch ก็ใช้ไม่ได้
+  // (2 ธ.ค. 2569 ข้อมูลค้าง 3 วันเพราะเหตุนี้) → เปิด workflow คืนด้วย token เดิม (Actions: write) แล้วสั่งซ้ำ 1 ครั้ง
+  if (r.status === 401) return r.status; // token หมดอายุ/ผิด — เปิด workflow ไม่ได้อยู่แล้ว
+  const en = await gh('/enable', 'PUT');
+  console.log(`github enable workflow → ${en.status}`);
+  if (!en.ok) return r.status;
+  r = await gh('/dispatches', 'POST', { ref: 'main' });
+  console.log(`github dispatch (after enable) → ${r.status}${r.ok ? '' : ' ' + (await r.text()).slice(0, 200)}`);
+  return r.status;
 }
 
 /** เขียน bundle (text) ลง KV และ (ถ้ามี) R2 — R2 = ไฟล์สาธารณะ data.<domain>/all.json ที่ CDN cache ให้ ไม่กินโควตา Worker */
